@@ -107,24 +107,50 @@
 
 - `init` 初始化书店（程序开始自动执行）
 - `login [username]` 用户登录
+  - 成功则输出 `Successfully logged in [username]`
+  - 用户名不存在或非法输出 `Error: Invalid username`
 
 ### 顾客操作权限
 
 - `find [ISBN] [author] [keyword] [bookname]` 查询对应书本
+  - 成功则打印 `Here are books` 并换行输出 `[ISBN] [author] [keyword] [bookname] [quantity] [price]` 完整字项
+  - 书本不存在则打印 `No books` 并换行输出。
 - `buy [ISBN] [quantity]` 购买书本
+  - 成功则打印 `Successfully bought [ISBN] for [quantity] items`。
+  - 存货不足输出 `Stork [ISBN] not enough`。
 
 ### 店员操作权限
 
 - `stock [ISBN] [quantity] [cost]` 进货
+  - 成功则打印 `Successfully stocked` 并换行输出 `[ISBN] [quantity] [cost]` 完整字项
 - `entry [ISBN] [author] [keyword] [bookname] [price]` 录入信息
+  - 成功则打印 `Successfully entried [ISBN] [author] [keyword] [bookname] [quantity] [price]` 完整字项
 - `modify [--ISBN] / [--author] / [--keyword] / [--bookname] / [price] [value]` 修改信息
+  - 成功则打印 `Successfully modified [ISBN] [author] [keyword] [bookname] [quantity] [price]` 完整字项
 - `modify [ISBN] [author] [keyword] [bookname]` 修改信息（全部修改）
+  - 成功则打印 `Successfully modified [ISBN] [author] [keyword] [bookname] [quantity] [price]` 完整字项
 - `register [username] [character]` 注册用户以及权限组
+  - 用户名存在输出 `Error: Username already exists`
 
 ### 店长操作权限
 
-- `info stock` 采购信息
-- `info sell` 售卖信息
-- `info profit` 盈利信息
+- `info stock [time]` 采购信息
+  - 每一条包括 `[time] [ISBN] [quantity] [cost]`
+  - 不存在则打印 `No info`
+- `info sell [time]` 售卖信息
+  - `[time] [username] bought [ISBN] for [quantity] items`
+  - 不存在则打印 `No info`
+- `info profit [time]` 盈利信息
+  - `In [time] income [income] cost [cost] profit [profit]`
+  - 不存在则默认置0
 - `report [username]` 查看员工工作情况
+  - 逐条打印与员工相关的操作信息
+  - 非员工权限则打印 `[username] is not a seller`
+  - 用户不存在则打印 `No user [username]`
 - `log` 查看系统日志
+  - 回溯并打印所有终端信息
+
+### 通用异常处理
+
+- 指令多出或缺少项目：抛出 `Invalid input`
+- 指令当前用户无权限执行：抛出 `Permission denied`
