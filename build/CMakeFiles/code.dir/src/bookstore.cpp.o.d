@@ -160,5 +160,8 @@ CMakeFiles/code.dir/src/bookstore.cpp.o: \
  /usr/include/x86_64-linux-gnu/c++/13/bits/basic_file.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++io.h \
  /usr/include/c++/13/bits/fstream.tcc \
+ /home/fan_wenk/Bookstore-2026/src/include/account.hpp \
+ /usr/include/c++/13/iostream \
  /home/fan_wenk/Bookstore-2026/src/include/character.hpp \
- /usr/include/c++/13/iostream
+ /usr/include/c++/13/cstring /usr/include/string.h /usr/include/strings.h \
+ /home/fan_wenk/Bookstore-2026/src/include/db_manager.hpp
