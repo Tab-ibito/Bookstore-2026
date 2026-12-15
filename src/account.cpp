@@ -10,8 +10,6 @@ AccountManager::AccountManager() {
         root = Character{userID, password, privilege, username};
         database.insert(userID, root);
     }
-    loginStack.push_back(root);
-    selected.push_back("");
 }
 
 Character& AccountManager::currentUser() {
@@ -32,7 +30,7 @@ bool AccountManager::login(std::string& userID, std::string& password) {
     if (!database.load(userID, newUser)){
         return false; // userID 不存在
     }
-    if (password.empty() && (loginStack.empty() || currentUser().getPrivilege() <= newUser.getPrivilege())){
+    if (password.empty() && (!isLogged() || currentUser().getPrivilege() <= newUser.getPrivilege())){
         return false; // 不允许不输密码
     }
     if (!password.empty() && password != newUser.getPassword()) {
@@ -45,34 +43,40 @@ bool AccountManager::login(std::string& userID, std::string& password) {
 
 bool AccountManager::logout() {
     // 登出账户
-    if (loginStack.empty()) return false; // 没有登录态
+    if (!isLogged()) return false; // 没有登录态
     if (currentUser().getPrivilege() < GUEST) return false; // 权限不够
     loginStack.pop_back();
     selected.pop_back();
     
-    if (!loginStack.empty()) {
+    if (isLogged()) {
         std::string userID = currentUser().key();
         database.load(userID, currentUser());
     }
     return true;
 }
 
+bool AccountManager::isLogged() {
+    return !loginStack.empty();
+}
+
 
 bool AccountManager::signup(std::string& userID, std::string& password, std::string& username) {
     // 注册权限为1的用户
-    return database.insert(userID, Character{userID, password, OWNER, username});
+    return database.insert(userID, Character{userID, password, GUEST, username});
 }
 
 bool AccountManager::modifyPassword(std::string& userID, std::string& currentPassword, std::string& newPassword) {
     // 修改用户密码
     Character target;
+    if (!isLogged()) 
+        return false; // 登陆栈空
     if (currentUser().getPrivilege() < GUEST) 
         return false; // 权限不够
     if (!database.load(userID, target))
         return false; // 用户不存在
     if (currentPassword.empty() && currentUser().getPrivilege() != OWNER)
         return false; // 不是店主身份不输密码
-    if (loginStack.empty() || (!currentPassword.empty() && currentPassword != currentUser().getPassword()))
+    if (!isLogged() || (!currentPassword.empty() && currentPassword != target.getPassword()))
         return false; // 密码错误或未登录
     target.setPassword(newPassword);
     return database.modify(userID, target);
@@ -80,13 +84,13 @@ bool AccountManager::modifyPassword(std::string& userID, std::string& currentPas
 
 bool AccountManager::addUser(std::string& userID, std::string& password, int privilege, std::string& username) {
     // 追加用户，只校验权限，键值重复由后台检验
-    if (loginStack.empty() || currentUser().getPrivilege() < privilege) 
+    if (!isLogged() || currentUser().getPrivilege() < SELLER || currentUser().getPrivilege() <= privilege) 
         return false; // 无权限
     return database.insert(userID, Character{userID, password, privilege, username});
 }
 
 bool AccountManager::deleteUser(std::string& userID) {
-    if (currentUser().getPrivilege() < OWNER) 
+    if (!isLogged() || currentUser().getPrivilege() < OWNER) 
         return false; // 没有权限
     for (auto& c : loginStack) {
         // 已经登录

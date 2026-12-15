@@ -19,6 +19,11 @@ class Character {
     explicit Character(std::string& userID, std::string& password, int privilege, std::string& username); 
     ~Character() = default;
 
+    friend std::ostream& operator<< (std::ostream& os, const Character& c) {
+        std::cout << c.userID << '\t' << c.password << '\t' << c.privilege << '\t' << c.username;
+        return os;
+    }
+
     std::string getPassword();
     void setPassword(std::string& newPassword);
     int getPrivilege();

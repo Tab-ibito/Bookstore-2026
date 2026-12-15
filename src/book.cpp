@@ -40,8 +40,8 @@ void Book::splitKeyword(std::vector<std::string>& result) {
     int start = 0;
     for (int i=0; i < line.size(); i++) {
         if (line[i] == '|') {
-            start = i + 1;
             result.push_back(line.substr(start, i - start));
+            start = i + 1;
         }
     }
     result.push_back(line.substr(start, line.size() - start));
@@ -89,8 +89,9 @@ bool Book::meet(Book& filter) {
         splitKeyword(split);
         for (auto& item : split) {
             if (strcmp(item.c_str(), filter.keyword) == 0)
-                return false;
+                return true;
         }
+        return false;
     }
     return true;
 }
@@ -106,17 +107,17 @@ void Book::modify(std::string& ISBN, std::string& bookname, std::string& author,
     }
     if (!author.empty()) {
         memset(this->author, 0, sizeof(this->author));
-        memcpy(this->author, author.c_str(), 20);
+        memcpy(this->author, author.c_str(), 60);
     }
     if (!bookname.empty()) {
         memset(this->bookname, 0, sizeof(this->bookname));
-        memcpy(this->bookname, bookname.c_str(), 20);
+        memcpy(this->bookname, bookname.c_str(), 60);
     }
     if (!keyword.empty()) {
         memset(this->keyword, 0, sizeof(this->keyword));
-        memcpy(this->keyword, keyword.c_str(), 20);
+        memcpy(this->keyword, keyword.c_str(), 60);
     }
-    if (price != this->price) {
+    if (price >= 0) {
         this->price = price;
     }
 }

@@ -10,7 +10,7 @@
 
 class AccountManager {
     private:
-    const char* PATH = "../data/users";
+    const char* PATH = "users.dat";
     std::vector<Character> loginStack; // 登录栈
     std::vector<std::string> selected; // 选中的图书
     DBManager<Character> database{PATH}; // 离线文件管理
@@ -31,6 +31,7 @@ class AccountManager {
     bool hasUser(std::string& userID); // 查询有无相应 user
 
     // 外部方法
+    bool isLogged();
     bool login(std::string& userID, std::string& password);
     bool logout();
     bool signup(std::string& userID, std::string& password, std::string& username);

@@ -330,12 +330,17 @@ class DBManager {
     }
 
     void show(T& filter) {
+        bool hasEntry = false;
         if (strlen(filter.key()) != 0) {
             // 针对某个 key 查找
             T target;
             std::string key = filter.key();
             load(key, target);
-            if (target.meet(filter)) std::cout << target << std::endl;
+            if (target.meet(filter)) {
+                std::cout << target << std::endl;
+                hasEntry = true;
+            }
+            if (!hasEntry) std::cout << std::endl;
             return;
         }
         int id = meta.head;
@@ -343,10 +348,14 @@ class DBManager {
             Block<T> b;
             readBlock(id, b);
             for (int i = 0; i < b.head.size; ++i) {
-                if (b.block[i].meet(filter)) std::cout << b.block[i] << std::endl;
+                if (b.block[i].meet(filter)) {
+                    std::cout << b.block[i] << std::endl;
+                    hasEntry = true;
+                }
             }
             id = b.head.next;
         }
+        if (!hasEntry) std::cout << std::endl;
     }
 
     // 调试用
@@ -360,7 +369,7 @@ class DBManager {
             readBlock(id, b);
             std::cout << "BLOCK ID: " << id << " SIZE: " << b.head.size << std::endl;
             for (int i = 0; i < b.head.size; ++i) {
-                std::cout << "INDEX: " << i << " KEY: " << b.block[i].key() << std::endl;
+                std::cout << b.block[i] << std::endl;
             }
             id = b.head.next;
         }

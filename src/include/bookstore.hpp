@@ -11,7 +11,7 @@
 
 class Bookstore {
   private:
-    const char* PATH = "../data/books";
+    const char* PATH = "books.dat";
     AccountManager accountManager;
     DBManager<Book> bookDatabase{PATH};
     long long income = 0;

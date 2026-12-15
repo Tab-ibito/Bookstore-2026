@@ -30,7 +30,7 @@ void Bookstore::printUsers() {
 
 bool Bookstore::buy(std::string& ISBN, int quantity) {
     Book target;
-    if (accountManager.currentUser().getPrivilege() < accountManager.OWNER)
+    if (!accountManager.isLogged() || accountManager.currentUser().getPrivilege() < accountManager.GUEST)
         return false; // 权限不足
     if (!bookDatabase.load(ISBN, target)) 
         return false; // 书本不存在
@@ -45,7 +45,7 @@ bool Bookstore::buy(std::string& ISBN, int quantity) {
 }
 
 bool Bookstore::select(std::string& ISBN) {
-    if (accountManager.currentUser().getPrivilege() < accountManager.OWNER)
+    if (!accountManager.isLogged() || accountManager.currentUser().getPrivilege() < accountManager.SELLER)
         return false; // 权限不足
     if (!bookDatabase.hasKey(ISBN))
         bookDatabase.insert(ISBN, Book{ISBN});
@@ -54,7 +54,7 @@ bool Bookstore::select(std::string& ISBN) {
 }
 
 bool Bookstore::import(int quantity, long long totalCost) {
-    if (accountManager.currentUser().getPrivilege() < accountManager.SELLER)
+    if (!accountManager.isLogged() || accountManager.currentUser().getPrivilege() < accountManager.SELLER)
         return false; // 权限不足
     if (accountManager.currentSelected().empty())
         return false; // 未选中图书
@@ -71,7 +71,7 @@ bool Bookstore::import(int quantity, long long totalCost) {
 
 bool Bookstore::modifyBook(std::string& ISBN, std::string& bookname, std::string& author, std::string& keyword, long long price) {
     // 参数输入问题在 main 函数以及 parser 中校验
-    if (accountManager.currentUser().getPrivilege() < accountManager.SELLER)
+    if (!accountManager.isLogged() || accountManager.currentUser().getPrivilege() < accountManager.SELLER)
         return false; // 权限不足
     if (accountManager.currentSelected().empty())
         return false; // 未选中图书
@@ -86,6 +86,7 @@ bool Bookstore::modifyBook(std::string& ISBN, std::string& bookname, std::string
             return false; // 新的键值已经存在
         bookDatabase.remove(oldISBN);
         bookDatabase.insert(ISBN, target);
+        accountManager.currentSelected() = ISBN;
     } else {
         bookDatabase.modify(oldISBN, target);
     }
@@ -93,7 +94,7 @@ bool Bookstore::modifyBook(std::string& ISBN, std::string& bookname, std::string
 }
 
 bool Bookstore::show(std::string& ISBN, std::string& bookname, std::string& author, std::string& keyword) {
-    if (accountManager.currentUser().getPrivilege() < accountManager.GUEST)
+    if (!accountManager.isLogged() || accountManager.currentUser().getPrivilege() < accountManager.GUEST)
         return false; // 权限不足
     Book filter{ISBN, bookname, author, keyword};
     bookDatabase.show(filter);

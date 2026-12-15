@@ -8,7 +8,7 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": false,
-      "cwd": "/home/fan_wenk/Bookstore-2026/src",
+      "cwd": "/home/fan_wenk/Bookstore-2026/data",
       "program": "/home/fan_wenk/Bookstore-2026/src/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
