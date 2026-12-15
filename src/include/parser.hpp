@@ -1,6 +1,7 @@
 /* 校验字段合法性 */
 
 #pragma once
+#include <cmath>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -177,6 +178,37 @@ inline bool parseDoubleField(const std::string& s, double& out) { // Price / Tot
         }
     }
     out = std::stod(s);
+    return true;
+}
+
+inline bool parsePriceField(const std::string& s, long long& out) { // Price / TotalCost（单位：分，即放大 100 倍）
+    if (s.empty() || s.size() > 13)
+        return false;
+    size_t dotPos = std::string::npos;
+    for (size_t i = 0; i < s.size(); ++i) {
+        unsigned char c = s[i];
+        if (c == '.') {
+            if (dotPos != std::string::npos || i == 0 || i + 1 == s.size())
+                return false;
+            dotPos = i;
+        } else if (c < '0' || c > '9') {
+            return false;
+        }
+    }
+    if (dotPos == std::string::npos) {
+        out = std::stoll(s) * 100LL;
+        return true;
+    }
+    size_t fracLen = s.size() - dotPos - 1;
+    if (fracLen <= 2) {
+        long long intPart = std::stoll(s.substr(0, dotPos));
+        long long fracPart = std::stoll(s.substr(dotPos + 1));
+        if (fracLen == 1)
+            fracPart *= 10;
+        out = intPart * 100LL + fracPart;
+        return true;
+    }
+    out = std::llround(std::stod(s) * 100.0);
     return true;
 }
 

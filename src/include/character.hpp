@@ -1,20 +1,28 @@
 #pragma once
+
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <cstring>
+#include <vector>
+#include "db_manager.hpp"
 
 class Character {
     private:
-    std::string userID;
-    size_t privilege;
-    std::string selected; // 选择的书本
+    char userID[31];
+    char password[31];
+    int privilege;
+    char username[31];
 
     public:
-    explicit Character() = default; 
-    ~Character();
+    Character() = default;
+    explicit Character(std::string& userID, std::string& password, int privilege, std::string& username); 
+    ~Character() = default;
 
-    bool load(std::string& userId); // 从本地文件加载
-    void save(); // 保存到本地文件
+    std::string getPassword();
+    void setPassword(std::string& newPassword);
+    int getPrivilege();
+    const char* key();
 
     // 业务
     void find(); // 查询图书

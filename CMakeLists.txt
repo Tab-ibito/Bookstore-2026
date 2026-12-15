@@ -11,6 +11,7 @@ add_executable(code
     src/account.cpp
     src/bookstore.cpp
     src/character.cpp
+    src/book.cpp
 )
 
 target_include_directories(code PRIVATE
