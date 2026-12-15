@@ -153,6 +153,30 @@ src/account.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/code.dir/build.make CMakeFiles/code.dir/src/account.cpp.s
 .PHONY : src/account.cpp.s
 
+src/book.o: src/book.cpp.o
+.PHONY : src/book.o
+
+# target to build an object file
+src/book.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/code.dir/build.make CMakeFiles/code.dir/src/book.cpp.o
+.PHONY : src/book.cpp.o
+
+src/book.i: src/book.cpp.i
+.PHONY : src/book.i
+
+# target to preprocess a source file
+src/book.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/code.dir/build.make CMakeFiles/code.dir/src/book.cpp.i
+.PHONY : src/book.cpp.i
+
+src/book.s: src/book.cpp.s
+.PHONY : src/book.s
+
+# target to generate assembly for a file
+src/book.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/code.dir/build.make CMakeFiles/code.dir/src/book.cpp.s
+.PHONY : src/book.cpp.s
+
 src/bookstore.o: src/bookstore.cpp.o
 .PHONY : src/bookstore.o
 
@@ -237,6 +261,9 @@ help:
 	@echo "... src/account.o"
 	@echo "... src/account.i"
 	@echo "... src/account.s"
+	@echo "... src/book.o"
+	@echo "... src/book.i"
+	@echo "... src/book.s"
 	@echo "... src/bookstore.o"
 	@echo "... src/bookstore.i"
 	@echo "... src/bookstore.s"

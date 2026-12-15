@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/fan_wenk/Bookstore-2026/src/account.cpp" "CMakeFiles/code.dir/src/account.cpp.o" "gcc" "CMakeFiles/code.dir/src/account.cpp.o.d"
+  "/home/fan_wenk/Bookstore-2026/src/book.cpp" "CMakeFiles/code.dir/src/book.cpp.o" "gcc" "CMakeFiles/code.dir/src/book.cpp.o.d"
   "/home/fan_wenk/Bookstore-2026/src/bookstore.cpp" "CMakeFiles/code.dir/src/bookstore.cpp.o" "gcc" "CMakeFiles/code.dir/src/bookstore.cpp.o.d"
   "/home/fan_wenk/Bookstore-2026/src/character.cpp" "CMakeFiles/code.dir/src/character.cpp.o" "gcc" "CMakeFiles/code.dir/src/character.cpp.o.d"
   "/home/fan_wenk/Bookstore-2026/src/main.cpp" "CMakeFiles/code.dir/src/main.cpp.o" "gcc" "CMakeFiles/code.dir/src/main.cpp.o.d"
