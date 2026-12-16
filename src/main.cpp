@@ -214,6 +214,27 @@ int main() {
                     throw 1;
                 continue;
             }
+            if (tokens[0] == "log") {
+                if (tokens.size() != 1)
+                    throw 1;
+                if (!bookstore.showLog())
+                    throw 1;
+                continue;
+            }
+            if (tokens[0] == "report") {
+                if (tokens.size() != 2)
+                    throw 1;
+                if (tokens[1] == "finance") {
+                    if (!bookstore.showFinereport())
+                        throw 1;
+                } else if (tokens[1] == "employee") {
+                    if (!bookstore.showEmployee())
+                        throw 1;
+                } else {
+                    throw 1;
+                }
+                continue;
+            }
             throw 1;
         } catch (...) {
             std::cout << "Invalid\n";

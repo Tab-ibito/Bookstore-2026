@@ -16,28 +16,65 @@ std::string Bookstore::showPrice(long long input) const {
     return result;
 }
 
+std::string Bookstore::currentActor() {
+    if (!accountManager.isLogged())
+        return "visitor";
+    return accountManager.currentUser().key();
+}
+
 bool Bookstore::login(std::string& userID, std::string& password) {
-    return accountManager.login(userID, password);
+    std::string actor = currentActor();
+    if (!accountManager.login(userID, password))
+        return false;
+    std::string entry = "[login] " + actor + " -> " + userID;
+    logger.writeLog(entry);
+    return true;
 }
 
 bool Bookstore::logout() {
-    return accountManager.logout();
+    std::string actor = currentActor();
+    if (!accountManager.logout())
+        return false;
+    std::string entry = "[logout] " + actor;
+    logger.writeLog(entry);
+    return true;
 }
 
 bool Bookstore::signup(std::string& userID, std::string& password, std::string username) {
-    return accountManager.signup(userID, password, username);
+    std::string actor = currentActor();
+    if (!accountManager.signup(userID, password, username))
+        return false;
+    std::string entry = "[register] " + actor + " registered " + userID + " (privilege 1, username " + username + ")";
+    logger.writeLog(entry);
+    return true;
 }
 
 bool Bookstore::addUser(std::string& userID, std::string& password, int privilege, std::string username) {
-    return accountManager.addUser(userID, password, privilege, username);
+    std::string actor = currentActor();
+    if (!accountManager.addUser(userID, password, privilege, username))
+        return false;
+    std::string entry = "[useradd] " + actor + " added " + userID + " (privilege " + std::to_string(privilege) +
+                        ", username " + username + ")";
+    logger.writeLog(entry);
+    return true;
 }
 
 bool Bookstore::modifyPassword(std::string& userID, std::string& currentPassword, std::string& newPassword) {
-    return accountManager.modifyPassword(userID, currentPassword, newPassword);
+    std::string actor = currentActor();
+    if (!accountManager.modifyPassword(userID, currentPassword, newPassword))
+        return false;
+    std::string entry = "[passwd] " + actor + " modified password of " + userID;
+    logger.writeLog(entry);
+    return true;
 }
 
 bool Bookstore::deleteUser(std::string& userID) {
-    return accountManager.deleteUser(userID);
+    std::string actor = currentActor();
+    if (!accountManager.deleteUser(userID))
+        return false;
+    std::string entry = "[delete] " + actor + " deleted " + userID;
+    logger.writeLog(entry);
+    return true;
 }
 
 void Bookstore::printUsers() {
@@ -54,10 +91,14 @@ bool Bookstore::buy(std::string& ISBN, int quantity) {
         return false; // 非正数   
     if (!target.buy(quantity))
         return false; // 库存不足
-    std::cout << showPrice(quantity * target.getPrice()) << std::endl;
-    this->income += quantity * target.getPrice();
+    long long deal = quantity * target.getPrice();
+    std::cout << showPrice(deal) << std::endl;
+    this->income += deal;
     bookDatabase.modify(ISBN, target);
-    logger.writeFinance(quantity * target.getPrice());
+    logger.writeFinance(deal);
+    std::string entry = "[buy] " + currentActor() + " bought " + std::to_string(quantity) + " of " + ISBN +
+                        " (+ " + showPrice(deal) + ")";
+    logger.writeLog(entry);
     return true;
 }
 
@@ -67,6 +108,8 @@ bool Bookstore::select(std::string& ISBN) {
     if (!bookDatabase.hasKey(ISBN))
         bookDatabase.insert(ISBN, Book{ISBN});
     accountManager.currentSelected() = ISBN;
+    std::string entry = "[select] " + currentActor() + " selected " + ISBN;
+    logger.writeLog(entry);
     return true;
 }
 
@@ -84,6 +127,9 @@ bool Bookstore::import(int quantity, long long totalCost) {
     target.import(quantity);
     bookDatabase.modify(ISBN, target);
     logger.writeFinance(-totalCost);
+    std::string entry = "[import] " + currentActor() + " imported " + std::to_string(quantity) + " of " + ISBN +
+                        " (- " + showPrice(totalCost) + ")";
+    logger.writeLog(entry);
     return true;
 }
 
@@ -108,6 +154,13 @@ bool Bookstore::modifyBook(std::string& ISBN, std::string& bookname, std::string
     } else {
         bookDatabase.modify(oldISBN, target);
     }
+    std::string entry = "[modify] " + currentActor() + " modified " + oldISBN;
+    if (!ISBN.empty()) entry += " -ISBN=" + ISBN;
+    if (!bookname.empty()) entry += " -name=\"" + bookname + "\"";
+    if (!author.empty()) entry += " -author=\"" + author + "\"";
+    if (!keyword.empty()) entry += " -keyword=\"" + keyword + "\"";
+    if (price >= 0) entry += " -price=" + showPrice(price);
+    logger.writeLog(entry);
     return true;
 }
 
@@ -130,5 +183,26 @@ bool Bookstore::showFinance(int count, bool showAll) {
     if (!logger.readFinance(count, showAll, income, cost))
         return false;
     std::cout << "+ " << showPrice(income) << " - " << showPrice(cost) << std::endl;
+    return true;
+}
+
+bool Bookstore::showLog() {
+    if (!accountManager.isLogged() || accountManager.currentUser().getPrivilege() < accountManager.OWNER)
+        return false; // 权限不足
+    logger.printLog();
+    return true;
+}
+
+bool Bookstore::showFinereport() {
+    if (!accountManager.isLogged() || accountManager.currentUser().getPrivilege() < accountManager.OWNER)
+        return false; // 权限不足
+    logger.printFinereport();
+    return true;
+}
+
+bool Bookstore::showEmployee() {
+    if (!accountManager.isLogged() || accountManager.currentUser().getPrivilege() < accountManager.OWNER)
+        return false; // 权限不足
+    logger.printEmployee();
     return true;
 }

@@ -14,12 +14,14 @@ class Bookstore {
   private:
     const char* BOOKS_PATH = "books.dat";
     const char* FINANCE_PATH = "finance.dat";
+    const char* LOG_PATH = "log.dat";
     AccountManager accountManager;
     DBManager<Book> bookDatabase{BOOKS_PATH};
-    Logger logger{FINANCE_PATH};
+    Logger logger{FINANCE_PATH, LOG_PATH};
     long long income = 0;
     long long totalCost = 0;
     std::string showPrice(long long input) const;
+    std::string currentActor();
 
   public:
     // 用户操作
@@ -40,4 +42,7 @@ class Bookstore {
 
     // 日志及财务
     bool showFinance(int count, bool showAll);
+    bool showLog();
+    bool showFinereport();
+    bool showEmployee();
 };

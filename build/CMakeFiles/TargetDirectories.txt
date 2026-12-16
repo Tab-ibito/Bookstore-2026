@@ -1,3 +1,0 @@
-/home/fan_wenk/Bookstore-2026/build/CMakeFiles/code.dir
-/home/fan_wenk/Bookstore-2026/build/CMakeFiles/edit_cache.dir
-/home/fan_wenk/Bookstore-2026/build/CMakeFiles/rebuild_cache.dir
