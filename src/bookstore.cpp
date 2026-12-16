@@ -1,5 +1,21 @@
 #include "include/bookstore.hpp"
 
+std::string Bookstore::showPrice(long long input) const {
+    long long _int = input / 100;
+    long long _frac = input % 100;
+    std::string result = std::to_string(_int);
+    result += '.';
+    if (_frac == 0) {
+        result += "00";
+    }else if (_frac < 10) {
+        result += '0';
+        result += std::to_string(_frac);
+    } else {
+        result += std::to_string(_frac);
+    }
+    return result;
+}
+
 bool Bookstore::login(std::string& userID, std::string& password) {
     return accountManager.login(userID, password);
 }
@@ -38,9 +54,10 @@ bool Bookstore::buy(std::string& ISBN, int quantity) {
         return false; // 非正数   
     if (!target.buy(quantity))
         return false; // 库存不足
-    std::cout << target.showPrice(quantity * target.getPrice()) << std::endl;
+    std::cout << showPrice(quantity * target.getPrice()) << std::endl;
     this->income += quantity * target.getPrice();
     bookDatabase.modify(ISBN, target);
+    logger.writeFinance(quantity * target.getPrice());
     return true;
 }
 
@@ -66,6 +83,7 @@ bool Bookstore::import(int quantity, long long totalCost) {
     bookDatabase.load(ISBN, target);
     target.import(quantity);
     bookDatabase.modify(ISBN, target);
+    logger.writeFinance(-totalCost);
     return true;
 }
 
@@ -98,5 +116,19 @@ bool Bookstore::show(std::string& ISBN, std::string& bookname, std::string& auth
         return false; // 权限不足
     Book filter{ISBN, bookname, author, keyword};
     bookDatabase.show(filter);
+    return true;
+}
+
+bool Bookstore::showFinance(int count, bool showAll) {
+    if (!accountManager.isLogged() || accountManager.currentUser().getPrivilege() < accountManager.OWNER)
+        return false; // 权限不足
+    long long income, cost;
+    if (count == 0 && !showAll) {
+        std::cout << std::endl;
+        return false;
+    }
+    if (!logger.readFinance(count, showAll, income, cost))
+        return false;
+    std::cout << "+ " << showPrice(income) << " - " << showPrice(cost) << std::endl;
     return true;
 }

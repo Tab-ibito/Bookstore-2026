@@ -7,6 +7,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/code.dir/src/bookstore.cpp.o.d"
   "CMakeFiles/code.dir/src/character.cpp.o"
   "CMakeFiles/code.dir/src/character.cpp.o.d"
+  "CMakeFiles/code.dir/src/logger.cpp.o"
+  "CMakeFiles/code.dir/src/logger.cpp.o.d"
   "CMakeFiles/code.dir/src/main.cpp.o"
   "CMakeFiles/code.dir/src/main.cpp.o.d"
   "code"

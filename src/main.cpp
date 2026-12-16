@@ -98,6 +98,22 @@ int main() {
                 continue;
             }
             if (tokens[0] == "show") {
+                if (tokens.size() >= 2 && tokens[1] == "finance") {
+                    // show finance ([Count])?
+                    if (tokens.size() == 2) {
+                        if (!bookstore.showFinance(0, true))
+                            throw 1;
+                    } else if (tokens.size() == 3) {
+                        int count = 0;
+                        if (!validator::parseIntField(tokens[2], count))
+                            throw 1;
+                        if (!bookstore.showFinance(count, false))
+                            throw 1;
+                    } else {
+                        throw 1;
+                    }
+                    continue;
+                }
                 // show (-ISBN=[ISBN] | -name="[BookName]" | -author="[Author]" | -keyword="[Keyword]")?
                 std::string ISBN, bookname, author, keyword;
                 if (tokens.size() == 1) {

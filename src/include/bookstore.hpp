@@ -4,6 +4,7 @@
 #include "book.hpp"
 #include "character.hpp"
 #include "db_manager.hpp"
+#include "logger.hpp"
 #include <fstream>
 #include <stack>
 #include <string>
@@ -11,11 +12,14 @@
 
 class Bookstore {
   private:
-    const char* PATH = "books.dat";
+    const char* BOOKS_PATH = "books.dat";
+    const char* FINANCE_PATH = "finance.dat";
     AccountManager accountManager;
-    DBManager<Book> bookDatabase{PATH};
+    DBManager<Book> bookDatabase{BOOKS_PATH};
+    Logger logger{FINANCE_PATH};
     long long income = 0;
     long long totalCost = 0;
+    std::string showPrice(long long input) const;
 
   public:
     // 用户操作
@@ -33,4 +37,7 @@ class Bookstore {
     bool import(int quantity, long long totalCost);
     bool modifyBook(std::string& ISBN, std::string& bookname, std::string& author, std::string& keyword, long long price);
     bool show(std::string& ISBN, std::string& bookname, std::string& author, std::string& keyword);
+
+    // 日志及财务
+    bool showFinance(int count, bool showAll);
 };

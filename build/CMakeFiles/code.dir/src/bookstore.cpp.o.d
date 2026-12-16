@@ -164,6 +164,7 @@ CMakeFiles/code.dir/src/bookstore.cpp.o: \
  /usr/include/c++/13/cstring /usr/include/string.h /usr/include/strings.h \
  /home/fan_wenk/Bookstore-2026/src/include/db_manager.hpp \
  /home/fan_wenk/Bookstore-2026/src/include/book.hpp \
+ /home/fan_wenk/Bookstore-2026/src/include/logger.hpp \
  /usr/include/c++/13/stack /usr/include/c++/13/deque \
  /usr/include/c++/13/bits/stl_deque.h /usr/include/c++/13/bits/deque.tcc \
  /usr/include/c++/13/bits/stl_stack.h

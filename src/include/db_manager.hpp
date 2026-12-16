@@ -166,19 +166,22 @@ class DBManager {
             b.head.size ++;
             writeBlock(id, b);
             // 触发上限需要分块
-            if (h.size == BLOCK_SIZE) {
+            if (b.head.size == BLOCK_SIZE) {
                 int newId = allocBlock();
                 int mid = BLOCK_SIZE / 2;
-                b.head.size = mid;
-                b.head.max_e = b.block[mid - 1];
+
                 Block<T> newBlock{};
                 newBlock.head.size = mid;
-                newBlock.head.next = meta.head;
-                meta.head = id;
+                newBlock.head.next = b.head.next;
                 memcpy(newBlock.block, b.block + mid, mid * sizeof(T));
                 newBlock.head.min_e = newBlock.block[0];
                 newBlock.head.max_e = newBlock.block[mid - 1];
-                writeMeta();
+
+                b.head.size = mid;
+                b.head.max_e = b.block[mid - 1];
+                b.head.next = newId;
+                
+                writeBlock(id, b);
                 writeBlock(newId, newBlock);
             }
         }

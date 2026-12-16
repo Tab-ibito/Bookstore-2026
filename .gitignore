@@ -1,5 +1,5 @@
 requirements.md
 .clang-format
-./build
-./data
+build/
+data/
 *.dat

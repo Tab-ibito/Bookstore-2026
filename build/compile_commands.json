@@ -28,5 +28,11 @@
   "command": "/usr/bin/g++  -I/home/fan_wenk/Bookstore-2026/src -I/home/fan_wenk/Bookstore-2026/src/include -g -std=c++17 -o CMakeFiles/code.dir/src/book.cpp.o -c /home/fan_wenk/Bookstore-2026/src/book.cpp",
   "file": "/home/fan_wenk/Bookstore-2026/src/book.cpp",
   "output": "CMakeFiles/code.dir/src/book.cpp.o"
+},
+{
+  "directory": "/home/fan_wenk/Bookstore-2026/build",
+  "command": "/usr/bin/g++  -I/home/fan_wenk/Bookstore-2026/src -I/home/fan_wenk/Bookstore-2026/src/include -g -std=c++17 -o CMakeFiles/code.dir/src/logger.cpp.o -c /home/fan_wenk/Bookstore-2026/src/logger.cpp",
+  "file": "/home/fan_wenk/Bookstore-2026/src/logger.cpp",
+  "output": "CMakeFiles/code.dir/src/logger.cpp.o"
 }
 ]
