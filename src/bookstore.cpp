@@ -22,6 +22,11 @@ std::string Bookstore::currentActor() {
     return accountManager.currentUser().key();
 }
 
+Bookstore::Bookstore() {
+    std::string entry = "[start]";
+    logger.writeLog(entry);
+}
+
 bool Bookstore::login(std::string& userID, std::string& password) {
     std::string actor = currentActor();
     if (!accountManager.login(userID, password))

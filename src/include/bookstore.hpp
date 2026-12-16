@@ -24,6 +24,8 @@ class Bookstore {
     std::string currentActor();
 
   public:
+    Bookstore();
+    ~Bookstore() = default;
     // 用户操作
     bool login(std::string& userID, std::string& password);
     bool logout();
