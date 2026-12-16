@@ -28,6 +28,7 @@ class AccountManager {
     // 捷径方法
     Character& currentUser(); // 返回现在的 user 外部方法校验栈空
     std::string& currentSelected(); // 记录选中图书
+    void flushSelected(std::string& oldKey, std::string& newKey); // 刷新选中图书列表，可能存在键值变化
     bool hasUser(std::string& userID); // 查询有无相应 user
 
     // 外部方法

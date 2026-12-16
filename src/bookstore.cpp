@@ -104,7 +104,7 @@ bool Bookstore::modifyBook(std::string& ISBN, std::string& bookname, std::string
             return false; // 新的键值已经存在
         bookDatabase.remove(oldISBN);
         bookDatabase.insert(ISBN, target);
-        accountManager.currentSelected() = ISBN;
+        accountManager.flushSelected(oldISBN, ISBN);
     } else {
         bookDatabase.modify(oldISBN, target);
     }

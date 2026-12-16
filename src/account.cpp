@@ -20,6 +20,12 @@ std::string& AccountManager::currentSelected() {
     return selected.back();
 }
 
+void AccountManager::flushSelected(std::string& oldKey, std::string& newKey) {
+    for (int i=0 ;i < selected.size(); i++) {
+        if (selected[i] == oldKey) selected[i] = newKey;
+    }
+}
+
 bool AccountManager::hasUser(std::string& userID) {
     return database.hasKey(userID);
 }
@@ -52,6 +58,7 @@ bool AccountManager::logout() {
         std::string userID = currentUser().key();
         database.load(userID, currentUser());
     }
+    
     return true;
 }
 
