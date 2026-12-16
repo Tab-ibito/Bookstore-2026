@@ -36,7 +36,7 @@ src/
 - 书本管理系统 `bookstore.cpp` `book.cpp` 负责存储管理书本
 - 日志与财务系统 `logger.cpp` 负责记录
 
-![alt text](image3.png)
+![alt text](../assets/image3.png)
 
 ## 数据库设计
 
